@@ -89,11 +89,22 @@ describe("describeCloseCode", () => {
   it.each([
     [1000, "NORMAL_CLOSURE", false],
     [1001, "GOING_AWAY", true],
+    [1002, "PROTOCOL_ERROR", true],
+    [1003, "UNSUPPORTED_DATA", false],
+    [1005, "NO_STATUS", true],
     [1006, "ABNORMAL_CLOSURE", true],
+    [1007, "INVALID_PAYLOAD", false],
     [1008, "POLICY_VIOLATION", false],
+    [1009, "MESSAGE_TOO_BIG", false],
+    [1010, "EXTENSION_MISSING", false],
     [1011, "INTERNAL_ERROR", true],
+    [1012, "SERVICE_RESTART", true],
     [1013, "TRY_AGAIN_LATER", true],
+    [1014, "BAD_GATEWAY", true],
+    [1015, "TLS_HANDSHAKE", true],
     [4401, "UNAUTHORIZED", false],
+    [4403, "FORBIDDEN", false],
+    [4408, "TIMEOUT", true],
     [4429, "RATE_LIMITED", true],
   ])("%d → %s (retriable=%s)", (code, name, retriable) => {
     const info = describeCloseCode(code as number);
